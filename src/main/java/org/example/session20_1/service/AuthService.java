@@ -39,7 +39,7 @@ public class AuthService {
                     new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
             );
         } catch (AuthenticationException ex) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials", ex);
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid", ex);
         }
 
         Employee employee = employeeRepository.findByUsername(request.getUsername()).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
@@ -88,7 +88,7 @@ public class AuthService {
         }
 
         Employee employee = employeeRepository.findByUsername(userDetails.getUsername())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Employee not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Employee ko ton tai"));
 
         List<Token> validTokens = tokenRepository.findAllByEmployeeId(employee.getId())
                 .stream()
